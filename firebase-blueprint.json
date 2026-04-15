@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "Contact": {
+      "title": "Contact",
+      "description": "A user inquiry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The ID of the user who sent the inquiry" },
+        "email": { "type": "string", "description": "The email of the user" },
+        "content": { "type": "string", "description": "The content of the inquiry" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the inquiry was created" }
+      },
+      "required": ["userId", "email", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/contacts/{contactId}": {
+      "schema": "Contact",
+      "description": "Collection of user inquiries"
+    }
+  }
+}
